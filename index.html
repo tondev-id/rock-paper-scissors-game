@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors Game</title>
+  </head>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+
+    .result-game {
+      padding: 20px;
+      background-color: #333;
+      color: #eee;
+      border-radius: 5px;
+      box-shadow: 0 0 3px #333;
+    }
+
+    .result-game h1,
+    .result-game p {
+      text-align: center;
+    }
+
+    .result-game h1 {
+      font-size: 2.5rem;
+    }
+
+    .result-game p {
+      font-size: 0.8rem;
+      padding-bottom: 30px;
+    }
+
+    h2 {
+      width: 100%;
+      padding: 5px;
+      margin-bottom: 3px;
+    }
+
+    .left {
+      display: inline-block;
+      width: 130px;
+      max-width: 150px;
+      vertical-align: middle;
+    }
+
+    .right {
+      vertical-align: bottom;
+      display: inline-block;
+      width: 250px;
+      height: 20px;
+      border: 1px solid green;
+      background-color: #eee;
+      color: #333;
+      border: 2px solid #888;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      padding: 2px 5px;
+    }
+
+    .main-btn {
+      padding: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 10px 20px;
+      border: 1px solid #333;
+    }
+
+    button:hover {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      padding: 10px 18px;
+      border: 1px solid #888;
+      margin-left: 2px;
+      margin-right: 2px;
+      border-radius: 5px;
+      transition: 0.4s;
+    }
+  </style>
+  <body>
+    <div class="result-game">
+      <h1>Rock Paper Scissors</h1>
+      <p>Please choose one of rock, paper, or scissors to play this game.</p>
+      <h2>
+        <span class="left">You: </span
+        ><span id="currentHistory" class="right"></span>
+      </h2>
+      <h2>
+        <span class="left">Computer: </span
+        ><span id="compHistory" class="right"></span>
+      </h2>
+      <h2>
+        <span class="left">Result: </span
+        ><span id="resultHistory" class="right"></span>
+      </h2>
+    </div>
+    <div class="main-btn">
+      <button value="rock">Rock</button>
+      <button value="paper">Paper</button>
+      <button value="scissors">Scissors</button>
+    </div>
+
+    <script>
+      const currentHistory = document.querySelector("#currentHistory");
+      const compHistory = document.querySelector("#compHistory");
+      const resultHistory = document.querySelector("#resultHistory");
+      const btn = document.querySelectorAll("button");
+
+      const myArrays = ["rock", "paper", "scissors"];
+
+      function playGame(value) {
+        const randomNum = Math.floor(Math.random() * 3);
+        const selectValue = value.target.value;
+        const compValue = myArrays[randomNum];
+
+        if (selectValue === "rock") {
+          if (compValue === "paper") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Computer Winner!";
+          } else if (compValue === "scissors") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "You Winner!";
+          } else {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Draw!";
+          }
+        } else if (selectValue === "paper") {
+          if (compValue === "scissors") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Computer Winner!";
+          } else if (compValue === "rock") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "You Winner!";
+          } else {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Draw!";
+          }
+        } else {
+          if (compValue === "rock") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Computer Winner!";
+          } else if (compValue === "paper") {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "You Winner!";
+          } else {
+            currentHistory.textContent = `${selectValue}`;
+            compHistory.textContent = `${compValue}`;
+            resultHistory.textContent = "Draw!";
+          }
+        }
+      }
+
+      btn.forEach((elem) => {
+        elem.addEventListener("click", playGame);
+      });
+    </script>
+  </body>
+</html>
